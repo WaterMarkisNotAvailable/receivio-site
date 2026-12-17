@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Email confirmed — Receivio</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#8FA31E">
+  <meta name="theme-color" content="#2F5D46">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +83,7 @@
         Your account is ready. Go back to the Receivio app and log in with
         your email and password.
       </p>
-      <a class="btn btn-primary" href="receivio://auth">Open Receivio</a>
+      <a class="btn btn-primary" id="open-app" href="receivio://auth">Open Receivio</a>
       <p class="confirm-note">
         If the button does nothing, open the app yourself. You can close this page.
       </p>
@@ -104,6 +104,12 @@
       document.getElementById("mark").innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>';
     }
+    // iPhone has no native app, only the web app, so receivio:// does nothing there.
+    // iPadOS reports itself as a Mac, hence the touch check.
+    var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) document.getElementById("open-app").href = "/app/auth";
+
     // Drop the tokens from the address bar; this page does not use them.
     if (window.location.hash) history.replaceState(null, "", window.location.pathname);
   </script>
