@@ -4,47 +4,47 @@
 ===================================================== */
 
 :root {
-  --primary: #8FA31E;
-  --primary-dark: #556B2F;
-  --primary-tint: #C6D870;
-  --primary-light: #F4F8E5;
+  --primary: #2F5D46;
+  --primary-dark: #1F4232;
+  --primary-tint: #8FB39E;
+  --primary-light: #E8EFEA;
 
-  --bg: #F9FBF4;
-  --bg-alt: #EFF5DB;
+  --bg: #F6F7F5;
+  --bg-alt: #EDF0EC;
   --surface: #FFFFFF;
-  --border: #E2E8D5;
+  --border: #DCE2DD;
 
-  --text: #1F2A12;
-  --text-muted: #5B6650;
+  --text: #17211B;
+  --text-muted: #56625A;
   --on-primary: #FFFFFF;
 
-  --slot: #F4F8E5;
-  --slot-busy: #556B2F;
-  --slot-reserved: #C6D870;
+  --slot: #E8EFEA;
+  --slot-busy: #1F4232;
+  --slot-reserved: #8FB39E;
 
-  --shadow: 0 1px 2px rgba(31, 42, 18, 0.06), 0 8px 24px rgba(31, 42, 18, 0.06);
+  --shadow: 0 1px 2px rgba(23, 33, 27, 0.06), 0 8px 24px rgba(23, 33, 27, 0.06);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --primary: #A4BA2A;
-    --primary-dark: #C6D870;
-    --primary-tint: #6F7F1A;
-    --primary-light: #20260F;
+    --primary: #7FB495;
+    --primary-dark: #8FB39E;
+    --primary-tint: #3F6E55;
+    --primary-light: #1C2A22;
 
-    --bg: #10130B;
-    --bg-alt: #161A0F;
-    --surface: #1C2113;
-    --border: #2C3320;
+    --bg: #0F1411;
+    --bg-alt: #141A16;
+    --surface: #18201B;
+    --border: #27322B;
 
-    --text: #EEF2E3;
-    --text-muted: #A5AE96;
-    --on-primary: #10130B;
+    --text: #ECF1ED;
+    --text-muted: #9AA69E;
+    --on-primary: #0F1411;
 
-    --slot: #262C1A;
-    --slot-busy: #A4BA2A;
-    --slot-reserved: #5D6A1C;
+    --slot: #202A24;
+    --slot-busy: #7FB495;
+    --slot-reserved: #3F6E55;
 
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
     color-scheme: dark;
@@ -52,23 +52,23 @@
 }
 
 :root[data-theme="dark"] {
-  --primary: #A4BA2A;
-  --primary-dark: #C6D870;
-  --primary-tint: #6F7F1A;
-  --primary-light: #20260F;
+  --primary: #7FB495;
+  --primary-dark: #8FB39E;
+  --primary-tint: #3F6E55;
+  --primary-light: #1C2A22;
 
-  --bg: #10130B;
-  --bg-alt: #161A0F;
-  --surface: #1C2113;
-  --border: #2C3320;
+  --bg: #0F1411;
+  --bg-alt: #141A16;
+  --surface: #18201B;
+  --border: #27322B;
 
-  --text: #EEF2E3;
-  --text-muted: #A5AE96;
-  --on-primary: #10130B;
+  --text: #ECF1ED;
+  --text-muted: #9AA69E;
+  --on-primary: #0F1411;
 
-  --slot: #262C1A;
-  --slot-busy: #A4BA2A;
-  --slot-reserved: #5D6A1C;
+  --slot: #202A24;
+  --slot-busy: #7FB495;
+  --slot-reserved: #3F6E55;
 
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
@@ -337,7 +337,6 @@ svg {
 .hero {
   padding: 48px 0 64px;
   background:
-    radial-gradient(800px 400px at 85% 10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%),
     linear-gradient(var(--bg), var(--bg-alt));
 }
 
@@ -756,8 +755,8 @@ h2 {
   list-style: none;
   margin: 32px 0 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
 }
 
@@ -765,23 +764,65 @@ h2 {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 22px 14px 14px;
+  padding: 20px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.member-name {
+  margin: 0;
   font-weight: 700;
   font-size: 17px;
 }
 
+.member-role {
+  margin: 2px 0 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.member-email {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .avatar {
+  flex: none;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--primary-light);
+  color: var(--primary);
   font-weight: 800;
+  font-size: 15px;
+}
+
+/* Contact */
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-footer a {
+  color: inherit;
 }
 
 /* =====================================================
@@ -895,14 +936,11 @@ h2 {
 
   .card:hover,
   .team li:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
     box-shadow: var(--shadow);
   }
 
-  .card:hover .card-icon {
-    animation: wiggle 0.5s ease;
-  }
 }
 
 @keyframes rise {
